@@ -67,6 +67,22 @@ flatMapAndFilter(
 ); // Returns [3, 3, 10]
 ```
 
+## TypeScript
+
+All functions accept mutable arrays, `readonly` arrays and `as const` tuples. They never mutate the input. In `filterAndFlatMap` and `flatMapAndFilter`, `mapFn` can also return a `readonly` array.
+
+```ts
+const statuses = ["clear", "partial", "blocked"] as const;
+
+filterAndMap(
+  statuses,
+  (s) => s !== "blocked",
+  (s) => s.toUpperCase(),
+); // string[]
+```
+
+The result is a new mutable array, so you can also assign it to a `readonly` type.
+
 ## Documentation
 
 See [DOCS](./docs/modules.md)
