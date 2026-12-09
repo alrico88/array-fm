@@ -2,6 +2,8 @@
 
 # array-fm
 
+All functions accept mutable arrays, `readonly` arrays and `as const` tuples. None of them mutate the input.
+
 ## Table of contents
 
 ### Type aliases
@@ -98,7 +100,7 @@ Perform a filter on a collection and map the result
 
 | Name | Type | Description |
 | :------ | :------ | :------ |
-| `array` | `T`[] | Array to filter and map |
+| `array` | `readonly T[]` | Array to filter and map |
 | `filterFn` | [`FilterFn`](modules.md#filterfn)<`T`\> | Function to filter the array |
 | `mapFn` | [`MapFn`](modules.md#mapfn)<`T`, `Y`\> | Function to map the filtered array |
 
@@ -131,7 +133,7 @@ Perform a map on an array and filter the result
 
 | Name | Type | Description |
 | :------ | :------ | :------ |
-| `array` | `T`[] | Array to map and filter |
+| `array` | `readonly T[]` | Array to map and filter |
 | `mapFn` | [`MapFn`](modules.md#mapfn)<`T`, `Y`\> | Function to map the array |
 | `filterFn` | [`FilterFn`](modules.md#filterfn)<`Y`\> | Function to filter the resulting mapped array |
 
@@ -155,9 +157,9 @@ Filter a collection, then map each matching item to multiple values.
 
 | Name | Type | Description |
 | :------ | :------ | :------ |
-| `array` | `T`[] | Array to filter and flatten |
+| `array` | `readonly T[]` | Array to filter and flatten |
 | `filterFn` | [`FilterFn`](modules.md#filterfn)<`T`\> | Function to filter the array |
-| `mapFn` | [`MapFn`](modules.md#mapfn)<`T`, `Y`[]\> | Function to map each matching item to an array |
+| `mapFn` | [`MapFn`](modules.md#mapfn)<`T`, `readonly Y[]`\> | Function to map each matching item to an array |
 
 #### Returns
 
@@ -179,8 +181,8 @@ Map each item to multiple values, then filter the flattened result.
 
 | Name | Type | Description |
 | :------ | :------ | :------ |
-| `array` | `T`[] | Array to map and filter |
-| `mapFn` | [`MapFn`](modules.md#mapfn)<`T`, `Y`[]\> | Function to map each item to an array |
+| `array` | `readonly T[]` | Array to map and filter |
+| `mapFn` | [`MapFn`](modules.md#mapfn)<`T`, `readonly Y[]`\> | Function to map each item to an array |
 | `filterFn` | [`FilterFn`](modules.md#filterfn)<`Y`\> | Function to filter the flattened values |
 
 #### Returns
